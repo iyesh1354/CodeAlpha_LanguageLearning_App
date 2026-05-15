@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinguaLearn — Learn Urdu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- CSS File -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="hdr-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+      </div>
+      <div>
+        <div class="hdr-title">LinguaLearn</div>
+        <div class="hdr-sub">Learn Urdu — one word at a time</div>
+      </div>
+    </div>
+    <div class="lang-badge">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+      English → Urdu
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-c"><div class="stat-l">Words</div><div class="stat-v purple" id="sTotal">60</div></div>
+    <div class="stat-c"><div class="stat-l">Learnt</div><div class="stat-v teal" id="sLearnt">0</div></div>
+    <div class="stat-c"><div class="stat-l">Streak</div><div class="stat-v amber" id="sStreak">0</div></div>
+    <div class="stat-c"><div class="stat-l">Quiz score</div><div class="stat-v" id="sScore">—</div></div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="prog-wrap">
+    <div class="prog-bg"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    <div class="prog-meta"><span id="progLabel">0 of 60 words learnt</span><span id="progPct">0%</span></div>
+  </div>
+
+  <!-- NAV TABS -->
+  <div class="nav-tabs">
+    <button class="tab active" id="tab-flashcard" onclick="switchTab('flashcard')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span class="tab-label">Flashcards</span>
+    </button>
+    <button class="tab" id="tab-vocab" onclick="switchTab('vocab')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span class="tab-label">Vocabulary</span>
+    </button>
+    <button class="tab" id="tab-quiz" onclick="switchTab('quiz')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span class="tab-label">Quiz</span>
+    </button>
+    <button class="tab" id="tab-lessons" onclick="switchTab('lessons')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span class="tab-label">Lessons</span>
+    </button>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-wrap"><div class="toast" id="toast"></div></div>
+
+  <!-- FLASHCARD SCREEN -->
+  <div class="screen active" id="screen-flashcard">
+    <div class="cat-strip" id="fcCatStrip"></div>
+    <div class="word-card" id="wordCard">
+      <span class="word-cat-badge" id="wcBadge"></span>
+      <div class="word-urdu" id="wcUrdu"></div>
+      <div class="word-roman" id="wcRoman"></div>
+      <div class="word-divider"></div>
+      <div class="word-english" id="wcEnglish"></div>
+      <div class="word-example" id="wcExample"></div>
+      <div class="word-actions">
+        <button class="btn btn-known" id="knownBtn" onclick="markLearnt()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span id="knownTxt">Mark learnt</span>
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="speakWord()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          Hear it
+        </button>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-sm" id="fcPrev" onclick="fcNav(-1)" disabled>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Prev
+      </button>
+      <span class="counter" id="fcCounter">1 / 60</span>
+      <button class="btn btn-sm" id="fcNext" onclick="fcNav(1)">
+        Next
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-sm" onclick="fcShuffle()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        Shuffle
+      </button>
+      <button class="btn btn-sm" onclick="fcReset()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <!-- VOCAB SCREEN -->
+  <div class="screen" id="screen-vocab">
+    <div class="cat-strip" id="vcCatStrip"></div>
+    <div class="word-grid" id="wordGrid"></div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="screen" id="screen-quiz">
+    <div class="quiz-score">
+      <div class="score-item"><div class="score-num" style="color:var(--teal)" id="qCorrect">0</div><div class="score-lbl">Correct</div></div>
+      <div class="score-item"><div class="score-num" style="color:var(--rose)" id="qWrong">0</div><div class="score-lbl">Wrong</div></div>
+      <div class="score-item"><div class="score-num" id="qPct">—</div><div class="score-lbl">Accuracy</div></div>
+    </div>
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-q-label">What is the English meaning of:</div>
+      <div class="quiz-word" id="qWord"></div>
+      <div class="quiz-roman" id="qRoman"></div>
+      <div class="quiz-options" id="qOptions"></div>
+      <div class="quiz-feedback" id="qFeedback" style="display:none"></div>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-primary" id="qNextBtn" onclick="nextQuiz()" disabled>
+        Next question
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      <button class="btn btn-sm" onclick="resetQuiz()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        Reset score
+      </button>
+    </div>
+  </div>
+
+  <!-- LESSONS SCREEN -->
+  <div class="screen" id="screen-lessons">
+    <div id="lessonList"></div>
+  </div>
+
+</div>
+
+<!-- JS FILE -->
+<script src="script.js"></script>
+</body>
+</html>
